@@ -1,64 +1,87 @@
-Bài 1
+Bài 1: Quản lý tuyển sinh
 Input (Đầu vào):
-số: số lương, số ngày làm việc
+- Số: Điểm chuẩn hội đồng (benchmark)
+- Chuỗi/Số: Điểm ưu tiên khu vực (areaScore), điểm ưu tiên đối tượng (userScore)
+- Số: Điểm môn thi 1 (score1), môn thi 2 (score2), môn thi 3 (score3)
 
 Process:
-B1: lấy giá trị nhập từ user gán vào salary1Day và daysWorked
-B2: ép về kiểu số
-B3: Tạo biến totalSalary = salary1Day nhân daysWorked
+B1: Lấy giá trị nhập từ user gán vào benchmark, areaScore, userScore, score1, score2, score3
+B2: Ép về kiểu số
+B3: Kiểm tra điểm liệt: nếu score1 <= 0 hoặc score2 <= 0 hoặc score3 <= 0 thì thông báo rớt do có môn nhỏ hơn hoặc bằng 0
+B4: Nếu không có điểm liệt:
+    Tạo biến totalScore = score1 + score2 + score3 + (areaScore + userScore)
+B5: So sánh totalScore với benchmark:
+    - Nếu totalScore >= benchmark: thông báo đậu kèm totalScore
+    - Ngược lại: thông báo rớt kèm totalScore
 
 Output (Đầu ra):
-In giá trị biến totalSalary vào khung result
+In kết quả (Đậu/Rớt và tổng điểm) vào khung result
 
-Bài 2
+
+Bài 2: Tính tiền điện
 Input (Đầu vào):
-số: 6 số thực
+- Chuỗi: Họ tên người dùng (fullName)
+- Số: Số kw điện tiêu thụ (kw)
 
 Process:
-B1: lấy giá trị nhập từ user gán vào n1, n2, n3, n4, n5, n6
-B2: ép về kiểu số
-B3: Tạo biến average = (n1 + n2 + n3 + n4 + n5 + n6) chia 6
+B1: Lấy giá trị nhập từ user gán vào fullName và kw
+B2: Ép kw về kiểu số và kiểm tra tính hợp lệ (kw > 0)
+B3: Tính tiền điện totalMoney theo các khoảng lũy tiến:
+    - Nếu kw <= 50: totalMoney = kw * 500
+    - Nếu 50 < kw <= 100: totalMoney = 50 * 500 + (kw - 50) * 650
+    - Nếu 100 < kw <= 200: totalMoney = 50 * 500 + 50 * 650 + (kw - 100) * 850
+    - Nếu 200 < kw <= 350: totalMoney = 50 * 500 + 50 * 650 + 100 * 850 + (kw - 200) * 1100
+    - Nếu kw > 350: totalMoney = 50 * 500 + 50 * 650 + 100 * 850 + 150 * 1100 + (kw - 350) * 1300
+B4: Định dạng tiền tệ phân cách hàng nghìn theo chuẩn vn-VN
 
 Output (Đầu ra):
-In giá trị biến average vào khung result
+In họ tên và số tiền điện vào khung result
 
-Bài 3
+
+Bài 3: Tính thuế thu nhập cá nhân
 Input (Đầu vào):
-số: số tiền USD
+- Chuỗi: Họ tên người nộp thuế (fullName)
+- Số: Tổng thu nhập năm (salary)
+- Số: Số người phụ thuộc (dependents)
 
 Process:
-B1: lấy giá trị nhập từ user gán vào usd
-B2: ép về kiểu số
-B3: Tạo biến exchangeRate = 23500
-B4: Tạo biến vnd = usd nhân exchangeRate
-B5: Tạo biến formattedVND = định dạng biến vnd phân cách hàng nghìn
+B1: Lấy giá trị nhập từ user gán vào fullName, salary, dependents
+B2: Ép salary và dependents về kiểu số
+B3: Tính thu nhập chịu thuế:
+    taxableIncome = salary - 4e6 - dependents * 1.6e6
+B4: Kiểm tra điều kiện taxableIncome > 0. Nếu không hợp lệ thì cảnh báo
+B5: Xác định thuế suất taxRate dựa vào taxableIncome:
+    - Đến 60 triệu: 5% (0.05)
+    - Trên 60 đến 120 triệu: 10% (0.10)
+    - Trên 120 đến 210 triệu: 15% (0.15)
+    - Trên 210 đến 384 triệu: 20% (0.20)
+    - Trên 384 đến 624 triệu: 25% (0.25)
+    - Trên 624 đến 960 triệu: 30% (0.30)
+    - Trên 960 triệu: 35% (0.35)
+B6: Tính tiền thuế: totalTax = taxableIncome * taxRate
+B7: Định dạng totalTax phân cách hàng nghìn theo chuẩn vn-VN
 
 Output (Đầu ra):
-In giá trị biến formattedVND vào khung result
+In họ tên và số tiền thuế TNCN vào khung result
 
-Bài 4
+
+Bài 4: Tính tiền cáp
 Input (Đầu vào):
-số: chiều dài, chiều rộng
+- Chuỗi: Loại khách hàng (customerType: "user" hoặc "company")
+- Chuỗi: Mã khách hàng (customerId)
+- Số: Số kênh cao cấp (channels)
+- Số: Số kết nối (connections - chỉ nhập khi là Doanh nghiệp)
 
 Process:
-B1: lấy giá trị nhập từ user gán vào length và width
-B2: ép về kiểu số
-B3: Tạo biến area = length nhân width
-B4: Tạo biến perimeter = (length cộng width) nhân 2
+B1: Lắng nghe sự kiện thay đổi loại khách hàng: nếu là Doanh nghiệp thì hiển thị ô nhập số kết nối, Nhà dân thì ẩn ô nhập
+B2: Lấy giá trị các trường nhập liệu từ form, ép kiểu số cho channels và connections
+B3: Tính tổng tiền cáp total dựa theo loại khách hàng:
+    - Nếu là Nhà dân:
+        total = 4.5 + 20.5 + 7.5 * channels
+    - Nếu là Doanh nghiệp:
+        Phí cơ bản = 75$ cho 10 kết nối đầu; nếu connections > 10 thì cộng thêm (connections - 10) * 5$
+        total = 15 + Phí cơ bản + 50 * channels
+B4: Định dạng total theo chuẩn tiền tệ USD
 
 Output (Đầu ra):
-In giá trị biến area và perimeter vào khung result
-
-Bài 5
-Input (Đầu vào):
-số: số có 2 chữ số
-
-Process:
-B1: lấy giá trị nhập từ user gán vào number
-B2: ép về kiểu số
-B3: Tạo biến tens = phần nguyên của number chia 10
-B4: Tạo biến units = phần dư của number chia 10
-B5: Tạo biến total = tens cộng units
-
-Output (Đầu ra):
-In giá trị biến total vào khung result
+In mã khách hàng và số tiền cáp (USD) vào khung result
