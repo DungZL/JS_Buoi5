@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tính Lương</title>
+    <title>Bài Tập JS Buổi 5</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
 </head>
 <body class="bg-light p-4 shadow-sm">
     <div class="container bg-white shadow-sm rounded p-4">
         <div class="row">
             <div class="col-md-3 border-end shadow-sm">
-                <button class="btn btn-light w-100 mb-2 border shadow-sm" id="btn1">📒 Bài 1</button>
+                <button class="btn btn-light w-100 mb-2 border shadow-sm" id="btn1">📖 Bài 1</button>
                 <button class="btn btn-light w-100 mb-2 border shadow-sm" id="btn2">📒 Bài 2</button>
                 <button class="btn btn-light w-100 mb-2 border shadow-sm" id="btn3">📒 Bài 3</button>
                 <button class="btn btn-light w-100 mb-2 border shadow-sm" id="btn4">📒 Bài 4</button>
@@ -19,6 +19,8 @@
                 <div class="alert border-0 shadow-sm border-start border-warning border-5" role="alert">
                     ❗ Đây chỉ là gợi ý nên người làm có thể làm khác gợi ý, miễn đúng theo yêu cầu trong file đề bài
                 </div>
+
+                <!-- BÀI 1: QUẢN LÝ TUYỂN SINH -->
                 <div id="bai1" class="baiTap">
                     <h4 class="mb-4">🏫 Quản lý tuyển sinh</h4>
                     <div class="card mb-4 bg-light border-0 shadow-sm border-start border-primary border-5">
@@ -31,7 +33,7 @@
                                         <br>Nên có thể lấy các điểm chuẩn như sau: 30,25,29</li>
                                     <li>Ô nhập khu vực, đối tượng có thể tạo bằng input, dropdown hoặc radio. <br>
                                         Nếu không thuộc khu vực hoặc đối tượng trong danh sách thì điểm khu vực và điểm đối tượng sẽ là 0</li>
-                                    <li>Nếu có 1 trong 3 môn bị điểm 0 thì lặp tức cho rớt không cần kiểm tra tổng điểm có lớn hơn hoặc bằng điểm chuẩn hay không</li>
+                                    <li>Nếu có 1 trong 3 môn bị điểm 0 thì lập tức cho rớt không cần kiểm tra tổng điểm có lớn hơn hoặc bằng điểm chuẩn hay không</li>
                                 </ul>
                             </details>
                         </div>
@@ -39,123 +41,156 @@
                     <form id="enrolmentForm" class="mb-4">
                         <div class="row g-3 mb-3">
                             <div class="col-md-4">
-                                <input id="point_chuan" type="number" class="form-control bg-light" placeholder="Điểm Chuẩn" required>
+                                <input id="point_chuan" type="number" step="any" class="form-control bg-light" placeholder="Điểm Chuẩn" required>
                             </div>
                             <div class="col-md-4">
-                                <div class="dropdown">
-                                <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    Dropdown button
-                                </button>
-                                <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="#">an</a></li>
-                                    <li><a class="dropdown-item" href="#">Another action</a></li>
-                                    <li><a class="dropdown-item" href="#">Something else here</a></li>
-                                </ul>
-                                </div>
+                                <select class="form-select bg-light" id="selLocation">
+                                    <option value="0">Chọn khu vực</option>
+                                    <option value="2">A</option>
+                                    <option value="1">B</option>
+                                    <option value="0.5">C</option>
+                                    <option value="0">X</option>
+                                </select>
                             </div>
                             <div class="col-md-4">
-                                <input id="days_worked" type="number" class="form-control bg-light" placeholder="Số ngày làm" required>
+                                <select class="form-select bg-light" id="selUser">
+                                    <option value="0">Chọn đối tượng</option>
+                                    <option value="2.5">1</option>
+                                    <option value="1.5">2</option>
+                                    <option value="1">3</option>
+                                    <option value="0">0</option>
+                                </select>
                             </div>
                         </div>
-                        <button id="resultbtn1" type="submit" class="btn btn-primary mt-3 px-4 rounded-pill">Tính lương</button>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-4">
+                                <input id="inputScore2" type="number" step="any" class="form-control bg-light" placeholder="Điểm môn thứ 1" required>
+                            </div>
+                            <div class="col-md-4">
+                                <input id="inputScore3" type="number" step="any" class="form-control bg-light" placeholder="Điểm môn thứ 2" required>
+                            </div>
+                            <div class="col-md-4">
+                                <input id="inputScore4" type="number" step="any" class="form-control bg-light" placeholder="Điểm môn thứ 3" required>
+                            </div>
+                        </div>
+                        <button id="resultbtn1" type="submit" class="btn btn-primary mt-3 px-4 rounded-pill">Kết Quả</button>
                     </form>
                 </div>
 
+                <!-- BÀI 2: TÍNH TIỀN ĐIỆN -->
                 <div id="bai2" class="baiTap d-none">
-                    <h4 class="mb-4">📚 Tính giá trị trung bình</h4>
+                    <h4 class="mb-4">🔋 Tính tiền điện</h4>
                     <div class="card mb-4 bg-light border-0 shadow-sm border-start border-primary border-5">
                         <div class="card-body shadow-sm">
                             <p class="mb-1">💡 <strong>Gợi ý:</strong></p>
-                            <p class="mb-1">Kiến thức áp dụng:</p>
-                            <ul>
-                                <li>Tìm tới thẻ và lấy giá trị</li>
-                                <li>Tạo hàm cơ bản</li>
-                                <li>Gắn sự kiện click cho button</li>
-                                <li>Thay đổi nội dung cho thẻ</li>
-                                <li>Xử lý load trang với button của form</li>
-                                <li>Xử lý ép kiểu dữ liệu</li>
-                            </ul>
+                            <details>
+                                <summary>Mở rộng để xem thêm</summary>
+                                <ul>
+                                    <li>50kw đầu: 500đ/kw</li>
+                                    <li>50kw kế (51 - 100): 650đ/kw</li>
+                                    <li>100kw kế (101 - 200): 850đ/kw</li>
+                                    <li>150kw kế (201 - 350): 1100đ/kw</li>
+                                    <li>Còn lại (> 350kw): 1300đ/kw</li>
+                                </ul>
+                            </details>
                         </div>
                     </div>
-                    <form id="averageform" class="mb-4">
+                    <form id="elecForm" class="mb-4">
                         <div class="row g-3">
-                            <div class="col-md-4">
-                                <input id="ave1" type="number"class="form-control bg-light" placeholder="Nhập số thứ 1" required>
+                            <div class="col-md-6">
+                                <input id="inputName" type="text" class="form-control bg-light" placeholder="Nhập họ tên" required>
                             </div>
-                            <div class="col-md-4">
-                                <input id="ave2" type="number" class="form-control bg-light" placeholder="Nhập số thứ 2" required>
-                            </div>
-                            <div class="col-md-4">
-                                <input id="ave3" type="number" class="form-control bg-light" placeholder="Nhập số thứ 3" required>
+                            <div class="col-md-6">
+                                <input id="inputKW" type="number" step="any" class="form-control bg-light" placeholder="Nhập số kw" required>
                             </div>
                         </div>
-                        <div class="row g-3 mt-2">
-                            <div class="col-md-4">
-                                <input id="ave4" type="number"class="form-control bg-light" placeholder="Nhập số thứ 4" required>
-                            </div>
-                            <div class="col-md-4">
-                                <input id="ave5" type="number" class="form-control bg-light" placeholder="Nhập số thứ 5" required>
-                            </div>
-                            <div class="col-md-4">
-                                <input id="ave6" type="number" class="form-control bg-light" placeholder="Nhập số thứ 6" required>
-                            </div>
-                        </div>
-                        <button id="resultbtn2" type="submit" class="btn btn-primary mt-3 px-4 rounded-pill">Tính trung bình</button>
+                        <button id="resultbtn2" type="submit" class="btn btn-primary mt-3 px-4 rounded-pill">Tính tiền điện</button>
                     </form>
                 </div>
 
+                <!-- BÀI 3: TÍNH THUẾ THU NHẬP CÁ NHÂN -->
                 <div id="bai3" class="baiTap d-none">
-                    <h4 class="mb-4">💱 Quy đổi tiền</h4>
+                    <h4 class="mb-4">💰 Tính thuế thu nhập cá nhân</h4>
                     <div class="card mb-4 bg-light border-0 shadow-sm border-start border-primary border-5">
                         <div class="card-body shadow-sm">
                             <p class="mb-1">💡 <strong>Gợi ý:</strong></p>
-                            <p class="mb-1">Kiến thức áp dụng:</p>
-                            <ul>
-                                <li>Áp dụng các kiến thức như bài 1 và 2</li>
-                                <li>Giá USD mặc định 1 USD = 23500</li>
-                                <li>Có thể dùng thêm NumberFormat để số tiền hiển thị đẹp hơn: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat" target="_blank">NumberFormat</a></li>
-                                <p>VD: new Intl.NumberFormat('vn-VN').format(23500); => 23,500</p>
-                            </ul>
+                            <details>
+                                <summary>Mở rộng để xem thêm</summary>
+                                <ul>
+                                    <li>Tổng thu nhập năm các bạn tự nhập thêm. Giả sử 1 tháng thu nhập 10tr thì 1 năm sẽ là 10 x 12 = 120tr => các bạn sẽ nhập 120000000</li>
+                                    <li>Thu nhập chịu thuế = Tổng thu nhập năm - 4tr - Số người phụ thuộc * 1.6tr</li>
+                                    <li>Thuế suất:
+                                        <ul>
+                                            <li>Đến 60 triệu: 5%</li>
+                                            <li>Trên 60 đến 120 triệu: 10%</li>
+                                            <li>Trên 120 đến 210 triệu: 15%</li>
+                                            <li>Trên 210 đến 384 triệu: 20%</li>
+                                            <li>Trên 384 đến 624 triệu: 25%</li>
+                                            <li>Trên 624 đến 960 triệu: 30%</li>
+                                            <li>Trên 960 triệu: 35%</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </details>
                         </div>
                     </div>
-                    <form id="Changeform" class="mb-4">
+                    <form id="taxForm" class="mb-4">
                         <div class="row g-3">
                             <div class="col-md-4">
-                                <input id="usdcount"type="number"class="form-control bg-light" placeholder="Nhập số tiền USD" required>
+                                <input id="inputName2" type="text" class="form-control bg-light" placeholder="Nhập họ tên" required>
+                            </div>
+                            <div class="col-md-4">
+                                <input id="inputSalary" type="number" class="form-control bg-light" placeholder="Tổng thu nhập năm" required>
+                            </div>
+                            <div class="col-md-4">
+                                <input id="inputUser" type="number" class="form-control bg-light" placeholder="Số người phụ thuộc" required>
                             </div>
                         </div>
-                        <button id="resultbtn3" type="submit" class="btn btn-primary mt-3 px-4 rounded-pill">Quy đổi tiền</button>
+                        <button id="resultbtn3" type="submit" class="btn btn-primary mt-3 px-4 rounded-pill">Tính tiền thuế</button>
                     </form>
                 </div>
  
+                <!-- BÀI 4: TÍNH TIỀN CÁP -->
                 <div id="bai4" class="baiTap d-none">
-                    <h4 class="mb-4">📏 Tính diện tích, chu vi hình chữ nhật</h4>
-                    <div class="card mb-4 bg-light border-0 shadow-sm">
-                        <div class="card-body shadow-sm border-start border-primary border-5">
+                    <h4 class="mb-4">🕸️ Tính tiền cáp</h4>
+                    <div class="card mb-4 bg-light border-0 shadow-sm border-start border-primary border-5">
+                        <div class="card-body shadow-sm">
                             <p class="mb-1">💡 <strong>Gợi ý:</strong></p>
-                            <p class="mb-1">Kiến thức áp dụng:</p>
-                            <ul>
-                                <li>Áp dụng các kiến thức như các bài trước</li>
-                                <li>Diện tích: dài x rộng</li>
-                                <li>Chu vi: (dài + rộng) x 2</li>
-                            </ul>
+                            <details>
+                                <summary>Mở rộng để xem thêm</summary>
+                                <ul>
+                                    <li>Sử dụng event onchange của dropdown để xử lý ẩn hiện cho ô nhập số kết nối khi chọn loại khách hàng</li>
+                                    <li>Đối với loại khách hàng Doanh Nghiệp, tổng 10 kết nối đầu là 75$, kết nối thứ 11 trở đi sẽ tính 5$/kết nối</li>
+                                    <li>Nhà dân: Phí xử lý hóa đơn 4.5$, Phí dịch vụ cơ bản 20.5$, Kênh cao cấp 7.5$/kênh</li>
+                                </ul>
+                            </details>
                         </div>
                     </div>
-                    <form id="areform" class="mb-4">
+                    <form id="cableForm" class="mb-4">
                         <div class="row g-3">
                             <div class="col-md-4">
-                                <input id="length" type="number" class="form-control bg-light" placeholder="Nhập chiều dài" required>
+                                <select class="form-select bg-light" id="selCustomer" onchange="disableInput()">
+                                    <option value="">Chọn loại khách hàng</option>
+                                    <option value="user">Nhà Dân</option>
+                                    <option value="company">Doanh Nghiệp</option>
+                                </select>
                             </div>
                             <div class="col-md-4">
-                                <input id="width" type="number" class="form-control bg-light" placeholder="Nhập chiều rộng" required>
+                                <input id="inputID" type="text" class="form-control bg-light" placeholder="Nhập mã khách hàng" required>
+                            </div>
+                            <div class="col-md-4">
+                                <input id="inputChanel" type="number" class="form-control bg-light" placeholder="Số kênh cao cấp" required>
+                            </div>
+                            <div class="col-md-4" id="connectWrapper" style="display: none;">
+                                <input id="inputConnect" type="number" class="form-control bg-light" placeholder="Số kết nối">
                             </div>
                         </div>
-                        <button id="resultbtn4" type="submit" class="btn btn-primary mt-3 px-4 rounded-pill">Tính</button>
+                        <button id="resultbtn4" type="submit" class="btn btn-primary mt-3 px-4 rounded-pill">Tính tiền cáp</button>
                     </form>
-                    </div>
-                        <div class="alert alert-success d-flex align-items-center" id="result">
-                        👉 
-                    </div>
+                </div>
+
+                <div class="alert alert-success d-flex align-items-center" id="result">
+                    👉 
                 </div>
 
             </div>
